@@ -1,0 +1,106 @@
+import { motion } from "framer-motion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+ 
+
+interface Faq {
+  onCTAClick: () => void;
+}
+
+const FAQ = ({ onCTAClick }: Faq) => {
+  const faqs = [
+    {
+      question: "How can I join the workshop?",
+      answer: "Simply click on the registration button and complete the payment process. You'll receive the Zoom link via email before the workshop starts."
+    },
+    {
+      question: "Will I get the recording of the workshop?",
+      answer: "The workshop recordings are available only if you opt in for the recording add-on at checkout. It is not included by default."
+    },
+    {
+      question: "Will I get reminders before the workshop begins?",
+      answer: "Absolutely! You'll receive email and WhatsApp reminders 24 hours and 1 hour before each session."
+    },
+    {
+      question: "Will it be in English or Hindi or both?",
+      answer: "The workshop will be conducted in basic English, making it easy to understand for everyone."
+    },
+    {
+      question: "Do I need prior trading knowledge?",
+      answer: "No, we’ll start with the basics and build step-by-step."
+    },
+    {
+      question: "Can I ask questions during the workshop?",
+      answer: "Yes! We encourage active participation. You can ask questions throughout the workshop sessions."
+    }
+  ];
+
+  return (
+    <section className="py-12 md:py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <h2 className="text-3xl md:text-4xl font-montserrat font-bold text-primary mb-4">
+            Still Have Questions?
+          </h2>
+          <p className="text-xl text-accent font-semibold">We're Here To Answer!</p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto mb-12"
+        >
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqs.map((faq, index) => (
+              <AccordionItem 
+                key={index} 
+                value={`item-${index}`}
+                className="bg-card border border-border rounded-2xl px-6 shadow-md hover:shadow-lg transition-shadow"
+              >
+                <AccordionTrigger className="text-left font-montserrat font-semibold text-foreground hover:text-accent">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-foreground/70 leading-relaxed">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center"
+        >
+          <Button 
+          onClick={() => {
+  window.open("https://rzp.io/rzp/0BhJW7T", "_self");
+}}
+            size="lg" 
+            className="bg-[#1895AD]  font-montserrat font-bold text-lg px-12 py-6 rounded-full shadow-lg hover:shadow-xl transition-all"
+          >
+            Join Workshop Now
+          </Button>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default FAQ;
